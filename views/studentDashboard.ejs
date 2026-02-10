@@ -1,33 +1,52 @@
 <%- include("partials/header") %>
 
-<div class="container">
-  <div class="card">
-    <h2>Student Dashboard</h2>
+<section class="auth-page">
+  <div class="auth-card">
+
+    <h2 class="form-title">Student Dashboard</h2>
+    <p class="form-subtitle">Track your passport application</p>
 
     <% if (application) { %>
-      <p><strong>Application No:</strong> <%= application.applicationNumber %></p>
 
-      <p>
-        <strong>Status:</strong>
-        <% if (application.status === "pending") { %>
-          Application Submitted
-        <% } else if (application.status === "under_review") { %>
-          Application Under Review
-        <% } else if (application.status === "approved") { %>
-          Approved ✅
-        <% } else { %>
-          Rejected ❌
+      <div class="status-box">
+
+        <p>
+          <strong>Application Number</strong><br />
+          <span class="highlight"><%= application.applicationNumber %></span>
+        </p>
+
+        <p>
+          <strong>Status</strong><br />
+          <% if (application.status === "pending") { %>
+            <span class="status pending">Submitted</span>
+          <% } else if (application.status === "under_review") { %>
+            <span class="status under_review">Under Review</span>
+          <% } else if (application.status === "approved") { %>
+            <span class="status approved">Approved ✅</span>
+          <% } else { %>
+            <span class="status rejected">Rejected ❌</span>
+          <% } %>
+        </p>
+
+        <% if (application.passportNumber) { %>
+          <p>
+            <strong>Passport Number</strong><br />
+            <span class="highlight"><%= application.passportNumber %></span>
+          </p>
         <% } %>
-      </p>
 
-      <p><strong>Passport No:</strong> <%= application.passportNumber %></p>
+      </div>
 
-      <a href="/student/status" class="btn">View Full Status</a>
     <% } else { %>
-      <p>You have not applied yet.</p>
-      <a href="/student/apply" class="btn">Apply Now</a>
+
+      <div class="empty-box">
+        <p class="empty-text">You have not applied yet</p>
+        <a href="/student/apply" class="btn primary full">Apply for Passport</a>
+      </div>
+
     <% } %>
+
   </div>
-</div>
+</section>
 
 <%- include("partials/footer") %>

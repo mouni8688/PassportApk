@@ -1,210 +1,373 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* ---------- BODY ---------- */
+/* ================= BODY ================= */
 body {
-  margin: 0;
-  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-family: "Poppins", "Segoe UI", sans-serif;
   min-height: 100vh;
-  color: #fff; /* IMPORTANT: white text on image */
+  color: #fff;
 
-  /* ✈️ FLIGHT BACKGROUND IMAGE */
-  background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.55),
-      rgba(0, 0, 0, 0.55)
-    ),
-     url("/images/airplane.png");
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+    url("/images/airplane1.jpeg");
+
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* ---------- HEADER ---------- */
+/* ================= HEADER ================= */
 header {
-  background: rgba(30, 60, 114, 0.92);
-  color: #fff;
-  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: linear-gradient(
+    90deg,
+    #00c6ff,
+    #0072ff,
+    #7a00ff
+  );
+
+  padding: 16px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(6px);
 }
 
 header h1 {
-  margin: 0;
-  font-size: 22px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 header nav a {
+  margin-left: 25px;
   color: #fff;
-  margin-left: 20px;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  position: relative;
 }
 
-header nav a:hover {
-  text-decoration: underline;
+header nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #00fff0;
+  left: 0;
+  bottom: -6px;
+  transition: 0.3s;
 }
 
-/* ---------- FOOTER ---------- */
-footer {
-  background: rgba(30, 60, 114, 0.95);
-  color: #fff;
-  text-align: center;
-  padding: 10px;
-  position: fixed;
-  bottom: 0;
+header nav a:hover::after {
   width: 100%;
 }
 
-/* ---------- MAIN ---------- */
-main {
-  min-height: calc(100vh - 120px);
+/* ================= HERO ================= */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 40px 20px;
 }
 
-/* ---------- CENTER CARD ---------- */
-.container {
-  max-width: 420px;
-  margin: auto;
-}
-
-.card {
-  background: rgba(255, 255, 255, 0.96);
-  color: #333; /* text inside card dark */
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-}
-
-/* ---------- FORMS ---------- */
-.form-title {
+/* ================= HERO CARD ================= */
+.hero-card {
+  max-width: 720px;
+  width: 100%;
+  padding: 55px 45px;
   text-align: center;
-  margin-bottom: 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.25),
+    rgba(138, 43, 226, 0.25)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.35);
+
+  box-shadow:
+    0 0 40px rgba(0, 255, 255, 0.45),
+    0 0 80px rgba(138, 43, 226, 0.35);
+}
+
+/* ================= HERO TEXT ================= */
+.hero-card h2 {
+  font-size: 44px;
+  font-weight: 900;
+  margin-bottom: 18px;
+  line-height: 1.25;
+
+  background: linear-gradient(
+    90deg,
+    #00f2ff,
+    #38ffb3,
+    #7a7cff
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-card p {
+  font-size: 18px;
+  color: #e8f9ff;
+  margin-bottom: 35px;
+}
+
+/* ================= BUTTONS ================= */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 38px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* PRIMARY BUTTON */
+.btn.primary {
+  background: linear-gradient(135deg, #00fff0, #00b3ff);
+  color: #002b36;
+
+  box-shadow:
+    0 0 15px rgba(0,255,240,0.9),
+    0 0 35px rgba(0,179,255,0.8);
+}
+
+.btn.primary:hover {
+  transform: translateY(-4px) scale(1.07);
+  box-shadow:
+    0 0 25px rgba(0,255,240,1),
+    0 0 55px rgba(0,179,255,1);
+}
+
+/* SECONDARY BUTTON */
+.btn.secondary {
+  background: linear-gradient(135deg, #ff61d2, #fe908f);
+  color: #2b002b;
+
+  box-shadow:
+    0 0 15px rgba(255,97,210,0.8);
+}
+
+.btn.secondary:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(
+    90deg,
+    #0f2027,
+    #203a43,
+    #2c5364
+  );
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+/* ================= AUTH PAGES ================= */
+.auth-page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0,255,255,0.25),
+    rgba(138,43,226,0.25)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 22px;
+  padding: 40px 35px;
+
+  border: 1px solid rgba(255,255,255,0.35);
+
+  box-shadow:
+    0 0 35px rgba(0,255,255,0.45),
+    0 0 70px rgba(138,43,226,0.35);
+}
+
+/* ================= FORM TEXT ================= */
+.form-title {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 6px;
+
+  background: linear-gradient(90deg, #00f2ff, #7a7cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.form-subtitle {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+/* ================= FORM ================= */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
 }
 
 .form input,
 .form select {
   width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-.form button {
-  width: 100%;
-  padding: 10px;
-  background: #1e3c72;
-  color: #fff;
+  padding: 12px 14px;
+  border-radius: 10px;
   border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 15px;
+  outline: none;
+  font-size: 14px;
 }
 
-.form button:hover {
-  background: #16305a;
-}
-
-/* ---------- BACK BUTTON ---------- */
-.back-btn {
-  display: inline-block;
-  margin-top: 15px;
-  text-align: center;
+/* ================= BUTTON ================= */
+.btn.full {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #1e3c72;
-  color: #1e3c72;
-  border-radius: 6px;
+  margin-top: 10px;
+}
+
+/* ================= BACK LINK ================= */
+.back-btn {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
   text-decoration: none;
+  color: #00f2ff;
+  font-weight: 600;
 }
 
 .back-btn:hover {
-  background: #1e3c72;
-  color: #fff;
+  text-decoration: underline;
 }
 
-/* ---------- HERO ---------- */
-.hero {
+.error-msg {
+  background: rgba(255, 0, 0, 0.15);
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  color: #ff4d4d;
+  padding: 10px;
+  border-radius: 8px;
   text-align: center;
-  margin-top: 120px;
-  color: #fff;
+  margin-bottom: 15px;
+  font-size: 14px;
 }
 
-.hero h2 {
-  font-size: 32px;
+
+/* ================= STUDENT DASHBOARD ================= */
+
+.status-box p {
+  margin-bottom: 14px;
+  font-size: 15px;
 }
 
-.hero p {
-  color: #f1f1f1;
+.highlight {
+  font-size: 16px;
+  font-weight: 700;
+  color: #00f2ff;
 }
 
-/* ---------- BUTTONS ---------- */
-.btn {
+/* STATUS BADGES */
+.status {
   display: inline-block;
-  padding: 12px 25px;
-  margin: 10px;
-  background: #1e3c72;
-  color: white;
-  border-radius: 6px;
-  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.btn.secondary {
-  background: #555;
-}
-
-/* ---------- ADMIN TABLE ---------- */
-.table-container {
-  max-width: 900px;
-  margin: auto;
-  background: rgba(255,255,255,0.97);
-  padding: 20px;
-  border-radius: 12px;
-  color: #333;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-th {
-  background: #1e3c72;
-  color: white;
-}
-
-tr:hover {
-  background: #f2f2f2;
-}
-
-/* ---------- STATUS COLORS ---------- */
 .status.pending {
-  color: orange;
-  font-weight: bold;
+  background: rgba(255, 193, 7, 0.25);
+  color: #ffc107;
 }
 
 .status.under_review {
-  color: dodgerblue;
-  font-weight: bold;
+  background: rgba(0, 242, 255, 0.25);
+  color: #00f2ff;
 }
 
 .status.approved {
-  color: green;
-  font-weight: bold;
+  background: rgba(56, 176, 0, 0.25);
+  color: #38b000;
 }
 
 .status.rejected {
-  color: red;
-  font-weight: bold;
+  background: rgba(255, 77, 77, 0.25);
+  color: #ff4d4d;
 }
+
+/* EMPTY STATE */
+.empty-box {
+  text-align: center;
+}
+
+.empty-text {
+  margin-bottom: 20px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+
+/* ===== DASHBOARD EXTRAS ===== */
+.status-box p {
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.highlight {
+  font-weight: 700;
+  color: #00fff0;
+}
+
+.empty-box {
+  text-align: center;
+}
+
+.empty-text {
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+/* STATUS COLORS */
+.status.pending { color: #ffb703; font-weight: bold; }
+.status.under_review { color: #00e0ff; font-weight: bold; }
+.status.approved { color: #38b000; font-weight: bold; }
+.status.rejected { color: #ff4d4d; font-weight: bold; }

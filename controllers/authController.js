@@ -2,14 +2,17 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 
 // REGISTER
+// REGISTER
 exports.register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
 
     const existingUser = await User.findOne({ email });
+
     if (existingUser) {
-      req.session.message = "Email already registered. Please login.";
-      return res.redirect("/");
+      return res.render("register", {
+        error: "Email already registered. Please login."
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -21,15 +24,16 @@ exports.register = async (req, res) => {
       role
     });
 
-    req.session.message = "Registration successful. Please login.";
-    res.redirect("/login");
+    return res.redirect("/login");
 
   } catch (error) {
     console.error(error);
-    req.session.message = "Something went wrong. Try again.";
-    res.redirect("/register");
+    return res.render("register", {
+      error: "Something went wrong. Try again."
+    });
   }
 };
+
 
 // LOGIN
 exports.login = async (req, res) => {

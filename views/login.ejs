@@ -1,38 +1,34 @@
 <%- include("partials/header") %>
 
-<% if (message) { %>
-  <div style="
-    max-width: 400px;
-    margin: 20px auto;
-    padding: 12px;
-    background-color: #ffecec;
-    color: #b30000;
-    border: 1px solid #f5c2c2;
-    border-radius: 6px;
-    text-align: center;
-    font-weight: 500;
-  ">
-    <%= message %>
-  </div>
-<% } %>
+<section class="auth-page">
+  <div class="auth-card">
 
-<div class="container">
-  <div class="card">
     <h2 class="form-title">Login</h2>
+    <p class="form-subtitle">Access your passport account</p>
+
+    <% if (message) { %>
+      <div class="error-msg"><%= message %></div>
+    <% } %>
 
     <form method="POST" action="/login" class="form">
-      <label>Email</label>
-      <input type="email" name="email" placeholder="Enter email" required />
 
-      <label>Password</label>
-      <input type="password" name="password" placeholder="Enter password" required />
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required />
+      </div>
 
-      <button type="submit">Login</button>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required />
+      </div>
+
+      <button type="submit" class="btn primary full">Login</button>
     </form>
 
     <a href="/forgot-password" class="back-btn">Forgot Password?</a>
     <a href="/register" class="back-btn">Create New Account</a>
+
   </div>
-</div>
+</section>
 
 <%- include("partials/footer") %>
